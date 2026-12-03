@@ -61,19 +61,3 @@ python build_contracts.py               # -> contracts.json, no_code_delegates.j
 python evaluate_labeled.py
 python risk_score.py
 ```
-
-## Khác với paper
-
-Paper dùng Gigahorse (decompiler) + Datalog; nhóm quét selector PUSH4 và opcode CALL nên là phép xấp xỉ nhẹ hơn.
-`receive()` được suy ra bằng `eth_call` gửi 1 wei.
-
-## Hạn chế
-
-- Chỉ 1.000 block và 7 delegate có nhãn → các chỉ số chỉ mang tính minh hoạ, chưa đủ kết luận thống kê.
-- CA-targeted và Composite không phát hiện được ca nào trong cửa sổ này.
-- Trọng số risk scoring đặt tay, không fit từ nhãn; tín hiệu hành vi chỉ tính khi delegate có ≥ 3 attach.
-- Delegate `0xcda3…` (nhãn lành) đứng đầu bảng điểm (41,5) vì có 27 nạn nhân chỉ qua 1 sponsor.
-
-## Hướng phát triển
-
-Mở rộng số block và số chain, fit trọng số từ dữ liệu có nhãn lớn hơn, dùng decompiler như paper.
