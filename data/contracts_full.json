@@ -1,0 +1,1553 @@
+{
+  "0x0000fb7702036ff9f76044a501ac1aa74cbab16b": {
+    "hooks": [
+      "onERC1155BatchReceived",
+      "onERC1155Received",
+      "onERC721Received"
+    ],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22516985,
+    "split": "train"
+  },
+  "0x000000004f43c49e93c970e84001853a70923b03": {
+    "hooks": [
+      "onERC1155BatchReceived",
+      "onERC1155Received",
+      "onERC721Received",
+      "receive"
+    ],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": true,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22495188,
+    "split": "train"
+  },
+  "0x000000009b1d0af20d8c6d0a44e162d11f9b8f00": {
+    "hooks": [
+      "onERC1155BatchReceived",
+      "onERC1155Received",
+      "onERC721Received",
+      "receive"
+    ],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": true,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22552464,
+    "split": "test"
+  },
+  "0x0000ce484ce6afbf650eb6b009dae2655aa39fc4": {
+    "hooks": [
+      "receive"
+    ],
+    "external_calls": [
+      "transfer",
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": true,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": true,
+    "is_delegate": true,
+    "first_seen_block": 22508961,
+    "split": "train"
+  },
+  "0x00000000001cbc2f91b298cea088f19b78574a5d": {
+    "hooks": [
+      "receive"
+    ],
+    "external_calls": [
+      "transfer",
+      "call"
+    ],
+    "has_delegatecall": true,
+    "eth_drain_pattern": true,
+    "has_create": true,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22509349,
+    "split": "train"
+  },
+  "0x0000ee48d8540fe16c7e421fd6e61bdecb2748d7": {
+    "hooks": [
+      "receive"
+    ],
+    "external_calls": [
+      "transfer",
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": true,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": true,
+    "is_delegate": true,
+    "first_seen_block": 22509657,
+    "split": "train"
+  },
+  "0x00037763c2c4e6efa6bf9a03775f6a0b5112b578": {
+    "hooks": [
+      "receive"
+    ],
+    "external_calls": [
+      "transfer",
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": true,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": true,
+    "is_delegate": true,
+    "first_seen_block": 22514429,
+    "split": "train"
+  },
+  "0x066ae77a4bd9ff6bbbfc1c4330d71c9957224b08": {
+    "hooks": [
+      "receive"
+    ],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": true,
+    "is_delegate": true,
+    "first_seen_block": 22531257,
+    "split": "train"
+  },
+  "0x00d1c234c70a89dd08e3aa52fde4e8cb66179cb5": {
+    "hooks": [
+      "receive"
+    ],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22509370,
+    "split": "train"
+  },
+  "0x00512d0000e0c24900008f3fd3e12600b5bd00b0": {
+    "hooks": [
+      "receive"
+    ],
+    "external_calls": [
+      "transfer",
+      "transferFrom",
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": true,
+    "is_delegate": true,
+    "first_seen_block": 22496838,
+    "split": "train"
+  },
+  "0x0b50b2854b262a5193596bb8aa9aed3d630b39c1": {
+    "hooks": [
+      "receive"
+    ],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22498379,
+    "split": "train"
+  },
+  "0x0c9900ae00ca9071dae00084006400003900cba7": {
+    "hooks": [
+      "receive"
+    ],
+    "external_calls": [
+      "transfer",
+      "transferFrom",
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": true,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": true,
+    "is_delegate": true,
+    "first_seen_block": 22495030,
+    "split": "train"
+  },
+  "0x179ebfcc4a92d6c7e354a1362d59643c7a967fc9": {
+    "hooks": [],
+    "external_calls": [
+      "transfer",
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": true,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": true,
+    "is_delegate": true,
+    "first_seen_block": 22557715,
+    "split": "test"
+  },
+  "0x0d11fee52609d6bddc818ef58721ecb51dae5308": {
+    "hooks": [
+      "receive"
+    ],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22495435,
+    "split": "train"
+  },
+  "0x12d37509b09cbaff2d79475e10b9a2477b0369a8": {
+    "hooks": [],
+    "external_calls": [
+      "transfer",
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22529219,
+    "split": "train"
+  },
+  "0x15e6f094b4f2639dec521cbd6d1313c970811aa7": {
+    "hooks": [
+      "receive"
+    ],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22510076,
+    "split": "train"
+  },
+  "0x1a3279e529a18603d7d9c066f8f42a7a00005e85": {
+    "hooks": [
+      "receive"
+    ],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": true,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": true,
+    "is_delegate": true,
+    "first_seen_block": 22531539,
+    "split": "train"
+  },
+  "0x22bafeec4b225f15343dea36e4f82da4bf8fa68b": {
+    "hooks": [],
+    "external_calls": [],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22534575,
+    "split": "train"
+  },
+  "0x1f07336d35c9a70ed086f6aa3c4c0bd1266e6f63": {
+    "hooks": [
+      "receive"
+    ],
+    "external_calls": [
+      "transfer",
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": true,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": true,
+    "is_delegate": true,
+    "first_seen_block": 22495031,
+    "split": "train"
+  },
+  "0x1aef6286650aa180051f7a4b81c854244395ad54": {
+    "hooks": [
+      "receive"
+    ],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": true,
+    "labeled": true,
+    "is_malicious": true,
+    "is_delegate": true,
+    "first_seen_block": 22532233,
+    "split": "train"
+  },
+  "0x1f423d5851cf05fa31c453f42e6e223d739cde11": {
+    "hooks": [
+      "receive"
+    ],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": true,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22507247,
+    "split": "train"
+  },
+  "0x278aa741a1686f5afd631fa9e52f2b90955634fc": {
+    "hooks": [],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22535966,
+    "split": "train"
+  },
+  "0x2da5eb249298df63a646b1db7235e5fc4b59681d": {
+    "hooks": [],
+    "external_calls": [
+      "transfer",
+      "transferFrom",
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22531689,
+    "split": "train"
+  },
+  "0x34312bbe9b84a9405bc2a93029a84d83a80daced": {
+    "hooks": [],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22553533,
+    "split": "test"
+  },
+  "0x33ac9816d1d0bbb951b0b4f2a654bf2e3f4492f2": {
+    "hooks": [
+      "receiveFlashLoan",
+      "uniswapV2Call",
+      "uniswapV3FlashCallback",
+      "receive"
+    ],
+    "external_calls": [
+      "transfer",
+      "transferFrom",
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": true,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22549112,
+    "split": "test"
+  },
+  "0x33b40f565ce0ac23940765a21e99b66af71941f5": {
+    "hooks": [],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": true,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22552308,
+    "split": "test"
+  },
+  "0x2e358a28a5f24d2d362c8e52c59b2737242a4ffb": {
+    "hooks": [],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": true,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22526463,
+    "split": "train"
+  },
+  "0x359c46f2f5c202d4c4dee9580d3bdfa88b1d1583": {
+    "hooks": [],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22526400,
+    "split": "train"
+  },
+  "0x3cbad1e3b9049ecdb9588fb48dd61d80faf41bd5": {
+    "hooks": [
+      "onERC1155BatchReceived",
+      "onERC1155Received",
+      "onERC721Received",
+      "receive"
+    ],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": true,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22526063,
+    "split": "train"
+  },
+  "0x4a8be309322dc7e65a68fcb8fc54ad6bee8260b4": {
+    "hooks": [
+      "receive"
+    ],
+    "external_calls": [
+      "transfer",
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": true,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22505108,
+    "split": "train"
+  },
+  "0x48ef0a6eee4eef2ca7875ccdf28dae6727dacc4c": {
+    "hooks": [],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22515358,
+    "split": "train"
+  },
+  "0x48a4431dda7fbfdfe60e05509acec03607657c96": {
+    "hooks": [],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": true,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22533325,
+    "split": "train"
+  },
+  "0x458f5a9f47a01bea5d7a32662660559d9ed3312c": {
+    "hooks": [
+      "onERC1155BatchReceived",
+      "onERC1155Received",
+      "onERC721Received",
+      "receive"
+    ],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": true,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22519414,
+    "split": "train"
+  },
+  "0x4fd49f6331983931d8f1d7b36e65f313c663e3b6": {
+    "hooks": [],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22496548,
+    "split": "train"
+  },
+  "0x50ba4a14bdeff1712df5bd2e50f51989f58af6e5": {
+    "hooks": [
+      "receive"
+    ],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22520257,
+    "split": "train"
+  },
+  "0x5270ef7842243bad091e2f56a0af0a3a57618909": {
+    "hooks": [
+      "receive"
+    ],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": true,
+    "has_create": true,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22514187,
+    "split": "train"
+  },
+  "0x5bda98554446e4a582687e81d3c4419fcd6ba6b8": {
+    "hooks": [],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22558019,
+    "split": "test"
+  },
+  "0x5a7fc11397e9a8ad41bf10bf13f22b0a63f96f6d": {
+    "hooks": [
+      "onERC1155BatchReceived",
+      "onERC1155Received",
+      "onERC721Received",
+      "receive"
+    ],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22495069,
+    "split": "train"
+  },
+  "0x5a904049c58d01cb06ba217a7006edca9304ae0e": {
+    "hooks": [
+      "receive"
+    ],
+    "external_calls": [
+      "transfer",
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": true,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22511492,
+    "split": "train"
+  },
+  "0x5be8343c4e0ca42ff6dc7649b402d2a868a45c38": {
+    "hooks": [
+      "receive"
+    ],
+    "external_calls": [
+      "transfer",
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22533952,
+    "split": "train"
+  },
+  "0x5c0935ac050e939565c3e42a6882074ebb3eabda": {
+    "hooks": [],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": true,
+    "is_delegate": true,
+    "first_seen_block": 22538927,
+    "split": "test"
+  },
+  "0x5d595731fbdba356ae71b65f6f014749a4eb969a": {
+    "hooks": [
+      "receive"
+    ],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": true,
+    "labeled": true,
+    "is_malicious": true,
+    "is_delegate": true,
+    "first_seen_block": 22524678,
+    "split": "train"
+  },
+  "0x5cb401dec691025bf91e24b54257f2561ee3764e": {
+    "hooks": [
+      "receive"
+    ],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": true,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": true,
+    "is_delegate": true,
+    "first_seen_block": 22538545,
+    "split": "test"
+  },
+  "0x63c0c19a282a1b52b07dd5a65b58948a07dae32b": {
+    "hooks": [
+      "onERC1155BatchReceived",
+      "onERC1155Received",
+      "onERC721Received",
+      "receive"
+    ],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22495006,
+    "split": "train"
+  },
+  "0x63f3baab5bec371ba4c33c65a1c3002b503fe83c": {
+    "hooks": [
+      "receive"
+    ],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": true,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22551019,
+    "split": "test"
+  },
+  "0x664f4f97329d7a19f99cf01a1b213d5c98ba9a94": {
+    "hooks": [],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": true,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22555612,
+    "split": "test"
+  },
+  "0x710fad1041f0ee79916bb1a6adef662303bb8b6e": {
+    "hooks": [
+      "receive"
+    ],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": true,
+    "is_delegate": true,
+    "first_seen_block": 22546120,
+    "split": "test"
+  },
+  "0x6b8efeb4a4d1c7d7378b64451bd87cf5578a0b26": {
+    "hooks": [],
+    "external_calls": [
+      "transfer",
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": true,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": true,
+    "is_delegate": true,
+    "first_seen_block": 22544316,
+    "split": "test"
+  },
+  "0x730a1aa1de66843cb2f56dae84483850c95c96e2": {
+    "hooks": [],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22515395,
+    "split": "train"
+  },
+  "0x7424cf9bc6db4a9d504d1c12cb27f5acc791c3ae": {
+    "hooks": [
+      "receiveFlashLoan",
+      "uniswapV2Call",
+      "uniswapV3FlashCallback",
+      "receive"
+    ],
+    "external_calls": [
+      "transfer",
+      "transferFrom",
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": true,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22551091,
+    "split": "test"
+  },
+  "0x750d66a41108693ea4895ac6ee9a332d317c6aa6": {
+    "hooks": [
+      "receiveFlashLoan",
+      "uniswapV2Call",
+      "uniswapV3FlashCallback",
+      "receive"
+    ],
+    "external_calls": [
+      "transfer",
+      "transferFrom",
+      "call"
+    ],
+    "has_delegatecall": true,
+    "eth_drain_pattern": true,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22549290,
+    "split": "test"
+  },
+  "0x775c8d470cc8d4530b8f233322480649f4fab758": {
+    "hooks": [
+      "receive"
+    ],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22539835,
+    "split": "test"
+  },
+  "0x779bfb2c3ea794e08d8c53eb86a7ba2b3d5e28b2": {
+    "hooks": [],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": true,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22503619,
+    "split": "train"
+  },
+  "0x780b1fc4f9f748e954aac39f7cf0e86499fd7967": {
+    "hooks": [],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22534396,
+    "split": "train"
+  },
+  "0x80296ff8d1ed46f8e3c7992664d13b833504c2bb": {
+    "hooks": [
+      "onERC1155BatchReceived",
+      "onERC1155Received",
+      "onERC721Received",
+      "receive"
+    ],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": true,
+    "has_create": true,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22495017,
+    "split": "train"
+  },
+  "0x8613f7e17d522e80a9410a4375032dff82f7e315": {
+    "hooks": [
+      "receive"
+    ],
+    "external_calls": [
+      "transfer",
+      "transferFrom",
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": true,
+    "is_delegate": true,
+    "first_seen_block": 22556763,
+    "split": "test"
+  },
+  "0x8730af6d97a84a2086411be23902066304550050": {
+    "hooks": [
+      "receive"
+    ],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": true,
+    "is_delegate": true,
+    "first_seen_block": 22531153,
+    "split": "train"
+  },
+  "0x87caaf8d711f7cfdec1c2d30070c65f25ee6907e": {
+    "hooks": [
+      "receive"
+    ],
+    "external_calls": [
+      "transfer",
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": true,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22554025,
+    "split": "test"
+  },
+  "0x89383882fc2d0cd4d7952a3267a3b6dae967e704": {
+    "hooks": [
+      "receive"
+    ],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": true,
+    "is_delegate": true,
+    "first_seen_block": 22546882,
+    "split": "test"
+  },
+  "0x930fcc37d6042c79211ee18a02857cb1fd7f0d0b": {
+    "hooks": [
+      "receive"
+    ],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": true,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": true,
+    "is_delegate": true,
+    "first_seen_block": 22555169,
+    "split": "test"
+  },
+  "0x8ad5126baea92bd5ecc63e10d833c3927374d387": {
+    "hooks": [],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": true,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22515709,
+    "split": "train"
+  },
+  "0x93078e0e35daa6cefb532eb57247a6c24a2d0c14": {
+    "hooks": [
+      "receive"
+    ],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": true,
+    "is_delegate": true,
+    "first_seen_block": 22518358,
+    "split": "train"
+  },
+  "0x962931c0ef665aa769d50ed96b03fc9d0cffa10f": {
+    "hooks": [],
+    "external_calls": [],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22534505,
+    "split": "train"
+  },
+  "0x9594dc63e7087611979adf0ee512c37ce8c3ba4c": {
+    "hooks": [
+      "executeOperation"
+    ],
+    "external_calls": [
+      "transfer",
+      "call"
+    ],
+    "has_delegatecall": true,
+    "eth_drain_pattern": true,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": true,
+    "is_delegate": true,
+    "first_seen_block": 22505071,
+    "split": "train"
+  },
+  "0x9feeb3bf3601cde70e439fcdc703609d58c5d278": {
+    "hooks": [],
+    "external_calls": [],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22519352,
+    "split": "train"
+  },
+  "0x9a56ac6f7a9c0944f448191a138b9d458fbb3c04": {
+    "hooks": [
+      "receive"
+    ],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": true,
+    "is_delegate": true,
+    "first_seen_block": 22537819,
+    "split": "train"
+  },
+  "0x97006fd34cd93a82cc86ac1749f9f60940f0992a": {
+    "hooks": [],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": true,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22534698,
+    "split": "train"
+  },
+  "0x9b377d79e925dbaa9f66d69e2d1ff06c0b8c7d3c": {
+    "hooks": [
+      "receive"
+    ],
+    "external_calls": [
+      "transferFrom",
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22515307,
+    "split": "train"
+  },
+  "0xa0f98bdc784f37dc5a3fe1ff218d3bcb118f2e4c": {
+    "hooks": [
+      "onERC1155BatchReceived",
+      "onERC1155Received",
+      "onERC721Received",
+      "receive"
+    ],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22531651,
+    "split": "train"
+  },
+  "0xa198bdadafc0eca3156a856726f827bad706236e": {
+    "hooks": [],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22534300,
+    "split": "train"
+  },
+  "0xa1b0277a9e51f465e3c0a463addf74a2425c1d60": {
+    "hooks": [
+      "onERC1155BatchReceived",
+      "onERC1155Received",
+      "onERC721Received",
+      "receive"
+    ],
+    "external_calls": [
+      "transfer",
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22530867,
+    "split": "train"
+  },
+  "0xa83ef42b21412da662a707d1a762d85f5fcbb55e": {
+    "hooks": [
+      "receive"
+    ],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22500225,
+    "split": "train"
+  },
+  "0xa606dedf08d84c2d798b0e6b9325b6f1e1404d60": {
+    "hooks": [
+      "receive"
+    ],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22524472,
+    "split": "train"
+  },
+  "0xb369994b6b4261abfcda8eb206da8b1ec7c9c600": {
+    "hooks": [],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22496511,
+    "split": "train"
+  },
+  "0xb6785b782571980b3ddb5d40659f4861ff15aa02": {
+    "hooks": [
+      "receive"
+    ],
+    "external_calls": [
+      "transfer",
+      "transferFrom",
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": true,
+    "is_delegate": true,
+    "first_seen_block": 22522842,
+    "split": "train"
+  },
+  "0xb847f107513522af770ee0aad8da0319e6da32b3": {
+    "hooks": [
+      "receive"
+    ],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": true,
+    "is_delegate": true,
+    "first_seen_block": 22539610,
+    "split": "test"
+  },
+  "0xc6cb2c4d7c277bbd774fd9a9e485c1da0a460ade": {
+    "hooks": [
+      "receive"
+    ],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": true,
+    "is_delegate": true,
+    "first_seen_block": 22546024,
+    "split": "test"
+  },
+  "0xca11bde05977b3631167028862be2a173976ca11": {
+    "hooks": [],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": true,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22531090,
+    "split": "train"
+  },
+  "0xca27f2cc3c3f0fd3ec0f283bf7faf0a5fd4b78e1": {
+    "hooks": [
+      "receive"
+    ],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": true,
+    "is_delegate": true,
+    "first_seen_block": 22545169,
+    "split": "test"
+  },
+  "0xcd3ca48e3dca2d5b5969a4fa490e9b569be90aba": {
+    "hooks": [
+      "receive"
+    ],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22517477,
+    "split": "train"
+  },
+  "0xcda3577ca7ef65f6b7201e9bd80375f5628d15f7": {
+    "hooks": [
+      "receive"
+    ],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22495167,
+    "split": "train"
+  },
+  "0xcdd998cc3fb99c44f46b5ed383b70b7dd9087c45": {
+    "hooks": [],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22534357,
+    "split": "train"
+  },
+  "0xceb4cc6f90155ca7148d8743c113eed0494f415f": {
+    "hooks": [],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": true,
+    "eth_drain_pattern": true,
+    "has_create": true,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22552217,
+    "split": "test"
+  },
+  "0xd0b94ef30af1c419ec85e5b36a5333016bae3b7b": {
+    "hooks": [],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": true,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22533269,
+    "split": "train"
+  },
+  "0xd2e28229f6f2c235e57de2ebc727025a1d0530fb": {
+    "hooks": [
+      "onERC1155BatchReceived",
+      "onERC1155Received",
+      "onERC721Received",
+      "receive"
+    ],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22496495,
+    "split": "train"
+  },
+  "0xd466e0ee57d41cbf6f480039da5515aea23867b1": {
+    "hooks": [],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": true,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22553539,
+    "split": "test"
+  },
+  "0xd68d0be5ad76cec24baad1cedfbb7accb0a416af": {
+    "hooks": [],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": true,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22552647,
+    "split": "test"
+  },
+  "0xd6cedde84be40893d153be9d467cd6ad37875b28": {
+    "hooks": [
+      "onERC1155BatchReceived",
+      "onERC1155Received",
+      "onERC721Received",
+      "receive"
+    ],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": true,
+    "eth_drain_pattern": true,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22517003,
+    "split": "train"
+  },
+  "0xda28f3d0aabf9c2ecc6d3fffbba00ad079788f66": {
+    "hooks": [],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": true,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22526333,
+    "split": "train"
+  },
+  "0xe38e81a06ada5c4515a1fc8266ae470da63c00b4": {
+    "hooks": [],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": true,
+    "is_delegate": true,
+    "first_seen_block": 22546872,
+    "split": "test"
+  },
+  "0xe51ed17a26a0e88c5ca7b962a2271dea4548ca13": {
+    "hooks": [
+      "receive"
+    ],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": true,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": true,
+    "is_delegate": true,
+    "first_seen_block": 22514544,
+    "split": "train"
+  },
+  "0xe85c20c9408a07383d932332540d322a1becacb5": {
+    "hooks": [],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": true,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": true,
+    "is_delegate": true,
+    "first_seen_block": 22538584,
+    "split": "test"
+  },
+  "0xf52a8ce4154e380d8d96477c6cad9296e404c878": {
+    "hooks": [
+      "receive"
+    ],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": true,
+    "labeled": true,
+    "is_malicious": true,
+    "is_delegate": true,
+    "first_seen_block": 22524806,
+    "split": "train"
+  },
+  "0xf40f127353080d5641fe04026ffa225bea1d9106": {
+    "hooks": [],
+    "external_calls": [],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": true,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22534558,
+    "split": "train"
+  },
+  "0xf5fb247e2de3a5abda08df67488312aaef105874": {
+    "hooks": [],
+    "external_calls": [
+      "transfer",
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": false,
+    "is_delegate": true,
+    "first_seen_block": 22545821,
+    "split": "test"
+  },
+  "0xf5fb3834b41b9ad538fc30a34dae20ecb584cce3": {
+    "hooks": [
+      "onERC1155BatchReceived",
+      "onERC1155Received",
+      "onERC721Received",
+      "receive"
+    ],
+    "external_calls": [
+      "transfer",
+      "safeTransferFrom",
+      "call"
+    ],
+    "has_delegatecall": true,
+    "eth_drain_pattern": true,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": true,
+    "is_delegate": true,
+    "first_seen_block": 22559578,
+    "split": "test"
+  },
+  "0xfdee40030641b66a6af7a53eeedd4740fedb761c": {
+    "hooks": [],
+    "external_calls": [
+      "call"
+    ],
+    "has_delegatecall": false,
+    "eth_drain_pattern": false,
+    "has_create": false,
+    "labeled": true,
+    "is_malicious": true,
+    "is_delegate": true,
+    "first_seen_block": 22539667,
+    "split": "test"
+  }
+}

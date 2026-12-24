@@ -1,0 +1,66 @@
+[
+  {
+    "delegate": "0x00000000001cbc2f91b298cea088f19b78574a5d",
+    "n_victims": 6,
+    "n_sponsors": 1,
+    "sponsor_conc": 0.5,
+    "probe_status": "SAFE_KEPT_1ETH",
+    "sponsors": [
+      "0xa5577bf5d5c391f5b6c76b1ac6daee4c0ba43e7f"
+    ]
+  },
+  {
+    "delegate": "0x0b50b2854b262a5193596bb8aa9aed3d630b39c1",
+    "n_victims": 50,
+    "n_sponsors": 1,
+    "sponsor_conc": 0.98,
+    "probe_status": "SAFE_KEPT_1ETH",
+    "sponsors": [
+      "0xde7adbb368c2616df8c5c0e986933bee8f660add"
+    ]
+  },
+  {
+    "delegate": "0x4fd49f6331983931d8f1d7b36e65f313c663e3b6",
+    "n_victims": 9,
+    "n_sponsors": 1,
+    "sponsor_conc": 0.8,
+    "probe_status": "CALL_REVERTED",
+    "sponsors": [
+      "0xe039802366498c5cc75b200decaa9ad520e60a11"
+    ]
+  },
+  {
+    "delegate": "0x50ba4a14bdeff1712df5bd2e50f51989f58af6e5",
+    "n_victims": 47,
+    "n_sponsors": 1,
+    "sponsor_conc": 0.979,
+    "probe_status": "SAFE_KEPT_1ETH",
+    "sponsors": [
+      "0xf6775284ae4b42ea7e97ce2bce8160c14c14b47d"
+    ]
+  },
+  {
+    "delegate": "0x5a7fc11397e9a8ad41bf10bf13f22b0a63f96f6d",
+    "n_victims": 2146,
+    "n_sponsors": 14,
+    "sponsor_conc": 0.993,
+    "probe_status": "SAFE_KEPT_1ETH",
+    "sponsors": [
+      "0x942f9ce5d9a33a82f88d233aeb3292e680230348",
+      "0x4337004ec9c1417f1c7a26ebd4b4fbed6acf9e5d",
+      "0x4337001fff419768e088ce247456c1b892888084",
+      "0x4337003fcd2f56de3977ccb806383e9161628d0e",
+      "0x4337002c5702ce424cb62a56ca038e31e1d4a93d"
+    ]
+  },
+  {
+    "delegate": "0xcda3577ca7ef65f6b7201e9bd80375f5628d15f7",
+    "n_victims": 4740,
+    "n_sponsors": 1,
+    "sponsor_conc": 1.0,
+    "probe_status": "SAFE_KEPT_1ETH",
+    "sponsors": [
+      "0x39f6a6c85d39d5abad8a398310c52e7c374f2ba3"
+    ]
+  }
+]
