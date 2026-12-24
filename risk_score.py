@@ -1,22 +1,23 @@
 """
-risk_score.py - chấm điểm rủi ro (0-100) cho từng delegate contract EIP-7702.
+risk_score.py - risk scoring (0-100) for EIP-7702 delegate contracts.
 
-Dùng lại dữ liệu và detector có sẵn:
+Reuses the existing data and detector:
     transactions.csv, contracts.json  +  detector.EIP7702Detector
 
-Điểm = tổng có trọng số của 3 nhóm tín hiệu (cắt trần ở 100):
-    A. Static    - năng lực của bytecode (hook nhận tài sản, lệnh chuyển ra, flashloan)
-    B. Behaviour - cách delegate được dùng on-chain (sponsor, burst, người tạo)
-    C. Rules     - delegate có bị các luật 1-5 của detector báo hay không
+Score = weighted sum of three signal groups (capped at 100):
+    A. Static    - bytecode capabilities (asset-receiving hooks, outbound transfers, flash loans)
+    B. Behaviour - how the delegate is used on-chain (sponsor, burst, creator)
+    C. Rules     - whether the delegate is flagged by detector rules 1-5
 
-Mỗi điểm đều có "lý do" đi kèm (explain) để đưa vào báo cáo.
+Every point comes with a human-readable reason ("explain") for use in the report.
 
-Chạy:  python risk_score.py
-Ra:    risk_scores.json, risk_scores.csv, eoa_exposure.csv
+Run:   python risk_score.py
+Out:   risk_scores.json, risk_scores.csv, eoa_exposure.csv
 """
 import json
 import math
 
+import numpy as np
 import pandas as pd
 
 from detector import EIP7702Detector, FLASHLOAN_HOOKS
@@ -24,20 +25,20 @@ from detector import EIP7702Detector, FLASHLOAN_HOOKS
 ZERO = "0x" + "0" * 40
 
 # ----------------------------------------------------------------------------
-# Trọng số (do người thiết kế đặt, KHÔNG fit từ nhãn; chỉnh ở đây nếu cần)
+# Hand-set weights (chosen by the designers, NOT fitted from labels; edit here if needed)
 # ----------------------------------------------------------------------------
 W = {
     # A. Static
-    "inbound_hook":   6,    # có receive / hook nhận ETH, NFT, token
-    "token_callback": 4,    # thêm hook ERC721/1155/777 (nhận NFT/token tuỳ ý)
-    "token_out":     16,    # selector chuyển token tường minh (transfer/transferFrom/safeTransferFrom)
-    "generic_call":   4,    # chỉ có CALL/DELEGATECALL chung chung (rất nhiều ví hợp lệ cũng có)
-    "flashloan":      8,    # có hook flashloan
+    "inbound_hook":   6,    # has receive / a hook that accepts ETH, NFTs or tokens
+    "token_callback": 4,    # additional ERC721/1155/777 hook (accepts arbitrary NFTs/tokens)
+    "token_out":     16,    # explicit token-transfer selector (transfer/transferFrom/safeTransferFrom)
+    "generic_call":   4,    # only a generic CALL/DELEGATECALL (many benign wallets have it too)
+    "flashloan":      8,    # has a flash-loan hook
     # B. Behaviour
-    "sponsor_conc":  14,    # 1 sponsor đứng sau nhiều nạn nhân khác nhau
-    "sponsored":      6,    # tỉ lệ authorization do bên thứ ba gửi hộ
-    "burst":          6,    # attach dồn cục trong thời gian ngắn
-    "creator_ctrl":  10,    # người tạo delegate cũng là người gửi/ký attach vào nó
+    "sponsor_conc":  14,    # one sponsor behind many distinct victims
+    "sponsored":      6,    # share of authorizations submitted by a third party
+    "burst":          6,    # attaches clustered in a short time window
+    "creator_ctrl":  10,    # the delegate's creator also submits/signs attaches to it
     # C. Rules
     "rule_eoa":       6,
     "rule_ca":       12,
@@ -45,8 +46,8 @@ W = {
 }
 TOKEN_CB = {"onERC721Received", "onERC1155Received", "onERC1155BatchReceived", "tokensReceived"}
 TOKEN_OUT = {"transfer", "transferFrom", "safeTransferFrom", "safeTransfer"}
-BURST_WINDOW = 20      # số block của cửa sổ burst
-MIN_N_BEHAVIOUR = 3    # ít hơn ngần này attach thì không đánh giá tín hiệu hành vi (quá ít bằng chứng)
+BURST_WINDOW = 20      # burst window size in blocks
+MIN_N_BEHAVIOUR = 3    # fewer attaches than this -> behaviour signals are not evaluated (too little evidence)
 
 TIERS = [(50, "HIGH"), (25, "MEDIUM"), (0, "LOW")]
 
@@ -59,7 +60,7 @@ def tier_of(score: float) -> str:
 
 
 # ----------------------------------------------------------------------------
-# Đặc trưng hành vi từ transactions.csv
+# Behaviour features from transactions.csv
 # ----------------------------------------------------------------------------
 def behaviour_features(att: pd.DataFrame, creates: pd.DataFrame, delegate: str) -> dict:
     a = att[att["to_addr"] == delegate]
@@ -68,12 +69,12 @@ def behaviour_features(att: pd.DataFrame, creates: pd.DataFrame, delegate: str) 
     sponsors = a["sponsor"].nunique()
     third_party = (a["from_addr"] != a["sponsor"]).sum()
 
-    # sponsor concentration: 1 - (số sponsor / số nạn nhân), nhân hệ số quy mô
+    # sponsor concentration: 1 - (#sponsors / #victims), scaled by a size factor
     conc = 0.0
     if victims >= MIN_N_BEHAVIOUR:
         conc = (1 - sponsors / victims) * min(1.0, victims / 10)
 
-    # burst: tỉ lệ attach nằm trong cửa sổ BURST_WINDOW block dày nhất
+    # burst: share of attaches inside the densest BURST_WINDOW-block window
     burst = 0.0
     if n >= MIN_N_BEHAVIOUR:
         blocks = sorted(a["block"].tolist())
@@ -84,7 +85,7 @@ def behaviour_features(att: pd.DataFrame, creates: pd.DataFrame, delegate: str) 
             best = max(best, i - j + 1)
         burst = best / n
 
-    # người tạo delegate có tham gia attach vào nó không
+    # does the delegate's creator take part in attaching to it?
     creator = creates.loc[creates["to_addr"] == delegate, "from_addr"]
     controlled = False
     if len(creator):
@@ -103,7 +104,93 @@ def behaviour_features(att: pd.DataFrame, creates: pd.DataFrame, delegate: str) 
 
 
 # ----------------------------------------------------------------------------
-# Chấm điểm 1 delegate
+# Point-in-time: only use data with block <= upto_block (no look-ahead leakage)
+# ----------------------------------------------------------------------------
+def behaviour_features_upto(att_df: pd.DataFrame, creates_df: pd.DataFrame,
+                            delegate: str, upto_block: int) -> dict:
+    """Like behaviour_features, but only considers transactions with block <= upto_block.
+
+    Used by E3 (early warning): at each attach, the score is computed from what
+    had been observed up to that block and nothing later.
+    """
+    a = att_df[att_df["block"] <= upto_block]
+    c = creates_df[creates_df["block"] <= upto_block]
+    return behaviour_features(a, c, delegate)
+
+
+def compute_rule_hits(txs: pd.DataFrame, contracts: dict, upto_block=None):
+    """Run detector rules 1-5 and return three sets of flagged delegates: (eoa, ca, comp).
+
+    If upto_block is given, the detector only sees transactions with block <= upto_block.
+    """
+    if upto_block is not None:
+        txs = txs[txs["block"] <= upto_block]
+    det = EIP7702Detector(txs, contracts)
+    eoa_hits = set(det.detect_eoa_targeted())
+    ca_hits, comp_hits = set(), set()
+    for _, c1, c2 in det.detect_ca_targeted():
+        ca_hits.update([c1, c2])
+    for _, _, c1, c2, _ in det.detect_composite():
+        comp_hits.update([c1, c2])
+    return eoa_hits, ca_hits, comp_hits
+
+
+# ----------------------------------------------------------------------------
+# 12-dimensional feature vector (Table I), each component in [0, 1]
+#   score = W_VEC . x  (capped at 100)  -> consistent with score_delegate()
+# ----------------------------------------------------------------------------
+STATIC_KEYS = ["inbound_hook", "token_callback", "token_out", "generic_call", "flashloan"]
+BEHAVIOUR_KEYS = ["sponsor_conc", "sponsored", "burst", "creator_ctrl"]
+RULE_KEYS = ["rule_eoa", "rule_ca", "rule_comp"]
+FEATURE_KEYS = STATIC_KEYS + BEHAVIOUR_KEYS + RULE_KEYS
+assert set(FEATURE_KEYS) == set(W) and len(FEATURE_KEYS) == 12
+
+W_VEC = np.array([W[k] for k in FEATURE_KEYS], dtype=float)   # hand-set weights, sum = 104
+IDX_STATIC = [FEATURE_KEYS.index(k) for k in STATIC_KEYS]
+IDX_BEHAVIOUR = [FEATURE_KEYS.index(k) for k in BEHAVIOUR_KEYS]
+IDX_RULE = [FEATURE_KEYS.index(k) for k in RULE_KEYS]
+
+
+def feature_dict(info: dict, beh: dict, hit_eoa: bool = False,
+                 hit_ca: bool = False, hit_comp: bool = False) -> dict:
+    """The 12 signals as a dict {name: value in [0, 1]}."""
+    hooks, calls = set(info.get("hooks", [])), set(info.get("external_calls", []))
+    token_out = bool(calls & TOKEN_OUT)
+    enough = beh["n_attach"] >= MIN_N_BEHAVIOUR       # same condition as score_delegate
+    return {
+        # A. Static (0/1)
+        "inbound_hook":   float(bool(hooks & ({"receive"} | TOKEN_CB))),
+        "token_callback": float(bool(hooks & TOKEN_CB)),
+        "token_out":      float(token_out),
+        "generic_call":   float((not token_out) and "call" in calls),
+        "flashloan":      float(bool(hooks & FLASHLOAN_HOOKS)),
+        # B. Behaviour (already in [0, 1])
+        "sponsor_conc":   float(min(1.0, max(0.0, beh["sponsor_conc"]))),
+        "sponsored":      float(beh["third_party_ratio"]) if enough else 0.0,
+        "burst":          float(min(1.0, max(0.0, beh["burst"]))),
+        "creator_ctrl":   float(bool(beh["creator_ctrl"])),
+        # C. Rules (0/1)
+        "rule_eoa":       float(bool(hit_eoa)),
+        "rule_ca":        float(bool(hit_ca)),
+        "rule_comp":      float(bool(hit_comp)),
+    }
+
+
+def extract_feature_vector(info: dict, beh: dict, hit_eoa: bool = False,
+                           hit_ca: bool = False, hit_comp: bool = False) -> np.ndarray:
+    """numpy vector of shape (12,) in FEATURE_KEYS order, values in [0, 1]."""
+    d = feature_dict(info, beh, hit_eoa, hit_ca, hit_comp)
+    return np.array([d[k] for k in FEATURE_KEYS], dtype=float)
+
+
+def score_from_vector(x: np.ndarray, w: np.ndarray = None, cap: float = 100.0) -> float:
+    """Score = w . x, capped at 100. Defaults to the hand-set weights W_VEC."""
+    w = W_VEC if w is None else w
+    return float(min(cap, np.dot(w, x)))
+
+
+# ----------------------------------------------------------------------------
+# Score a single delegate
 # ----------------------------------------------------------------------------
 def score_delegate(info: dict, beh: dict, hit_eoa: bool, hit_ca: bool, hit_comp: bool):
     hooks, calls = set(info.get("hooks", [])), set(info.get("external_calls", []))
@@ -116,33 +203,33 @@ def score_delegate(info: dict, beh: dict, hit_eoa: bool, hit_ca: bool, hit_comp:
 
     # A. Static
     if hooks & ({"receive"} | TOKEN_CB):
-        add("inbound_hook", W["inbound_hook"], "có hook nhận tài sản")
+        add("inbound_hook", W["inbound_hook"], "has a hook that receives assets")
     if hooks & TOKEN_CB:
-        add("token_callback", W["token_callback"], "nhận NFT/token qua callback")
+        add("token_callback", W["token_callback"], "receives NFTs/tokens via callback")
     if calls & TOKEN_OUT:
-        add("token_out", W["token_out"], f"gọi chuyển token tường minh ({', '.join(sorted(calls & TOKEN_OUT))})")
+        add("token_out", W["token_out"], f"explicit token-transfer call ({', '.join(sorted(calls & TOKEN_OUT))})")
     elif "call" in calls:
-        add("generic_call", W["generic_call"], "chỉ có CALL chung chung")
+        add("generic_call", W["generic_call"], "only a generic CALL")
     if hooks & FLASHLOAN_HOOKS:
-        add("flashloan", W["flashloan"], "có hook flashloan")
+        add("flashloan", W["flashloan"], "has a flash-loan hook")
 
     # B. Behaviour
     add("sponsor_conc", W["sponsor_conc"] * beh["sponsor_conc"],
-        f"{beh['n_victims']} nạn nhân nhưng chỉ {beh['n_sponsors']} sponsor")
+        f"{beh['n_victims']} victims but only {beh['n_sponsors']} sponsor(s)")
     if beh["n_attach"] >= MIN_N_BEHAVIOUR:
         add("sponsored", W["sponsored"] * beh["third_party_ratio"],
-            f"{beh['third_party_ratio']:.0%} authorization do bên thứ ba gửi")
-    add("burst", W["burst"] * beh["burst"], f"{beh['burst']:.0%} attach dồn trong {BURST_WINDOW} block")
+            f"{beh['third_party_ratio']:.0%} of authorizations submitted by a third party")
+    add("burst", W["burst"] * beh["burst"], f"{beh['burst']:.0%} of attaches within a {BURST_WINDOW}-block window")
     if beh["creator_ctrl"]:
-        add("creator_ctrl", W["creator_ctrl"], "người tạo delegate cũng attach/sponsor vào nó")
+        add("creator_ctrl", W["creator_ctrl"], "the delegate's creator also attaches/sponsors to it")
 
     # C. Rules
     if hit_eoa:
-        add("rule_eoa", W["rule_eoa"], "bị Quy tắc 1 (EOA-targeted) báo")
+        add("rule_eoa", W["rule_eoa"], "flagged by Rule 1 (EOA-targeted)")
     if hit_ca:
-        add("rule_ca", W["rule_ca"], "tham gia chuỗi CA-targeted (Quy tắc 2-3)")
+        add("rule_ca", W["rule_ca"], "part of a CA-targeted chain (Rules 2-3)")
     if hit_comp:
-        add("rule_comp", W["rule_comp"], "tham gia chuỗi Composite (Quy tắc 4-5)")
+        add("rule_comp", W["rule_comp"], "part of a composite chain (Rules 4-5)")
 
     score = min(100.0, sum(pts.values()))
     return round(score, 1), pts, why
@@ -152,14 +239,7 @@ def score_delegate(info: dict, beh: dict, hit_eoa: bool, hit_ca: bool, hit_comp:
 def main():
     txs = pd.read_csv("transactions.csv")
     contracts = json.load(open("contracts.json", encoding="utf-8"))
-    det = EIP7702Detector(txs, contracts)
-
-    eoa_hits = set(det.detect_eoa_targeted())
-    ca_hits, comp_hits = set(), set()
-    for _, c1, c2 in det.detect_ca_targeted():
-        ca_hits.update([c1, c2])
-    for _, _, c1, c2, _ in det.detect_composite():
-        comp_hits.update([c1, c2])
+    eoa_hits, ca_hits, comp_hits = compute_rule_hits(txs, contracts)
 
     att = txs[(txs["type"] == "Attach") & (txs["to_addr"] != ZERO)]
     creates = txs[txs["type"] == "Create"]
@@ -181,7 +261,7 @@ def main():
     flat = pd.DataFrame(rows).drop(columns=["components", "explain"])
     flat.to_csv("risk_scores.csv", index=False)
 
-    # Mức phơi nhiễm của từng EOA = điểm cao nhất trong các delegate nó đã attach
+    # Exposure of each EOA = highest score among the delegates it has attached to
     sc = {r["delegate"]: r["score"] for r in rows}
     exp = att.assign(delegate_score=att["to_addr"].map(sc)).dropna(subset=["delegate_score"])
     exp = (exp.groupby("from_addr")["delegate_score"].max().rename("max_delegate_score")
@@ -189,7 +269,7 @@ def main():
     exp["tier"] = exp["max_delegate_score"].map(tier_of)
     exp.to_csv("eoa_exposure.csv", index=False)
 
-    # In kết quả
+    # Print results
     print(f"{'delegate':44} {'score':>5} {'tier':6} {'label':9} victims sponsors")
     for r in rows:
         lab = "MAL" if r["is_malicious"] else ("benign" if r["labeled"] else "unlabeled")
@@ -202,10 +282,10 @@ def main():
     neg = [r["score"] for r in lab if not r["is_malicious"]]
     if pos and neg:
         wins = sum((p > n) + 0.5 * (p == n) for p in pos for n in neg)
-        print(f"\nAUC (chỉ để kiểm tra nhanh, {len(pos)} dương / {len(neg)} âm): {wins / (len(pos) * len(neg)):.3f}")
+        print(f"\nAUC (quick sanity check only, {len(pos)} positive / {len(neg)} negative): {wins / (len(pos) * len(neg)):.3f}")
         flagged = [r for r in lab if r["tier"] == "HIGH"]
         tp = sum(r["is_malicious"] for r in flagged)
-        print(f"Ngưỡng HIGH (>=50): báo {len(flagged)} | TP={tp} FP={len(flagged) - tp}")
+        print(f"HIGH threshold (>=50): flagged {len(flagged)} | TP={tp} FP={len(flagged) - tp}")
 
 
 if __name__ == "__main__":

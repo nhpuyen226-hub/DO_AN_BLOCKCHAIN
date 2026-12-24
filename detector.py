@@ -2,7 +2,7 @@ import json
 import pandas as pd
 from sklearn.metrics import precision_score, recall_score, f1_score
 
-# Bảng 1: Các hàm nhận tài sản và lệnh chuyển tài sản (EOA-targeted)
+# Table 1: inbound-asset hooks and outbound transfer calls (EOA-targeted)
 INBOUND_HOOKS = {
     "receive", "fallback", "onERC721Received",
     "onERC1155Received", "onERC1155BatchReceived", "tokensReceived"
@@ -12,7 +12,7 @@ OUTBOUND_CALLS = {
     "safeTransferFrom", "safeTransfer", "call"
 }
 
-# Bảng 2: Các hàm callback của giao thức Flashloan (CA-targeted & Composite)
+# Table 2: flash-loan protocol callback hooks (CA-targeted & Composite)
 FLASHLOAN_HOOKS = {
     "onFlashLoan", "callFunction", "executeOperation",
     "uniswapV2Call", "uniswapV3FlashCallback", "receiveFlashLoan"
@@ -24,7 +24,7 @@ class EIP7702Detector:
         self.txs = transactions_df
         self.contracts = contracts_info
 
-        # Phân nhóm toàn bộ lịch sử giao dịch theo địa chỉ gửi
+        # Group the full transaction history by sender address
         self.creates = self._group_txs("Create")
         self.attaches = self._group_txs("Attach")
         self.invokes = self._group_txs("Invoke")
@@ -34,7 +34,7 @@ class EIP7702Detector:
         return subset.groupby("from_addr")["to_addr"].apply(list).to_dict()
 
     def _has_call_edge(self, caller: str, callee: str) -> bool:
-        """Kiểm tra quan hệ gọi hàm giữa hai contract (MATCHCALLSIG)."""
+        """Check the call relation between two contracts (MATCHCALLSIG)."""
         caller_calls = set(self.contracts.get(caller, {}).get("external_calls", []))
         callee_funcs = set(self.contracts.get(callee, {}).get("public_funcs", []))
         if not callee_funcs:
@@ -42,7 +42,7 @@ class EIP7702Detector:
         return bool(caller_calls & callee_funcs)
 
     def detect_eoa_targeted(self) -> list:
-        """Quy tắc 1 (Mục 4.1): Phát hiện EOA-targeted attack."""
+        """Rule 1 (Sec. 4.1): detect EOA-targeted attacks."""
         malicious_cas = set()
         attach_txs = self.txs[self.txs["type"] == "Attach"]
 
@@ -61,7 +61,7 @@ class EIP7702Detector:
         return sorted(malicious_cas)
 
     def detect_ca_targeted(self) -> list:
-        """Quy tắc 2 & 3 (Mục 4.2): Phát hiện CA-targeted attack."""
+        """Rules 2 & 3 (Sec. 4.2): detect CA-targeted attacks."""
         detected = set()
 
         for eoa, created_cas in self.creates.items():
@@ -85,7 +85,7 @@ class EIP7702Detector:
         return sorted(detected)
 
     def detect_composite(self) -> list:
-        """Quy tắc 4 & 5 (Mục 4.3): Phát hiện Composite attack."""
+        """Rules 4 & 5 (Sec. 4.3): detect composite attacks."""
         detected = set()
 
         for eoa_v, victim_cas in self.creates.items():
@@ -111,7 +111,7 @@ class EIP7702Detector:
         return sorted(detected)
 
     def evaluate(self) -> dict:
-        """Chạy toàn bộ detector và tính Precision/Recall nếu có nhãn ground truth."""
+        """Run the whole detector and compute precision/recall if ground-truth labels are available."""
         eoa_res = self.detect_eoa_targeted()
         ca_res = self.detect_ca_targeted()
         comp_res = self.detect_composite()
