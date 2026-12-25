@@ -8,10 +8,12 @@ Blockchain course project. It partially replicates the pipeline of the paper
 
 | Step | File | What it does |
 |---|---|---|
-| 1 | `fetch_txs.py` | Scans blocks over JSON-RPC, collects Attach / Create / Invoke transactions, recovers the authorizing EOA from the signature → `transactions.csv` |
-| 2 | `build_contracts.py` | Downloads bytecode, scans hook / transfer selectors and CALL opcodes, matches the paper’s labels → `contracts.json`, `no_code_delegates.json` |
+| 1 | `fetch_txs.py` | Scans blocks via batched JSON-RPC, collects Attach / Create / Invoke transactions, recovers the authorizing EOA from the signature → `transactions.csv` / `data/transactions_full.csv` |
+| 1b | `refetch_failed.py` | Retries any failed RPC blocks from `data/failed_blocks_full.txt` and appends recovered transactions |
+| 2 | `build_contracts.py` | Downloads bytecode, scans hook / transfer selectors and anti-evasion opcodes, matches Zenodo labels, assigns temporal `train` / `test` split → `contracts.json` / `data/contracts_full.json` |
+| 2b | `verify_malicious.py` | Independently probes delegates with a 1-ETH `eth_call` `stateOverrides` invariant check and extracts `data/known_benign_relayers.json` → `data/verification_report.json` |
 | 3 | `detector.py` | Rules 1–5: EOA-targeted, CA-targeted, Composite |
-| 4 | `evaluate_labeled.py` | Precision / Recall / F1 on labeled delegates → `ket_qua.json` |
+| 4 | `evaluate_labeled.py` | Precision / Recall / F1 on labeled delegates (pilot & extended `test` split) → `ket_qua.json` / `data/ket_qua_full.json` |
 | 5 | `risk_score.py` | **Improvement:** 0–100 risk score (static + on-chain behaviour + detector rules), with a reason for every point → `risk_scores.json`, `risk_scores.csv`, `eoa_exposure.csv` |
 | 6 | `fit_eval.py` | Fits non-negative weights on the train split and compares 5 scorers (PR-AUC, bootstrap) → `fitted_weights.json` |
 | 7 | `early_warning.py` | Early warning: scores at each attach using only the data available at that point |
@@ -28,7 +30,8 @@ Blockchain course project. It partially replicates the pipeline of the paper
 
 **Extended (`data/`):** blocks 22,495,006 – 22,565,000 (about 10 days).
 
-- `transactions_full.csv`, `contracts_full.json` (with a train / test `split` field).
+- `transactions_full.csv`, `contracts_full.json` (with `first_seen_block`, anti-evasion opcode flags, and a temporal `train` / `test` `split` field), `no_code_delegates_full.json`.
+- `ket_qua_full.json` (rule-based baseline metrics on all 97 and 30 test delegates), `verification_report.json` (1-ETH `eth_call` sweeper probe results), `known_benign_relayers.json`.
 - Labeled delegates: 67 train (17 malicious), 30 test (15 malicious).
 
 Labels come from the paper’s artifact (zenodo.org/records/17895541). Unlabeled delegates are not treated as benign.
@@ -87,6 +90,7 @@ python risk_score.py         # risk scoring -> risk_scores.json, risk_scores.csv
 **Experiments on the extended data (run `fit_eval.py` first):**
 
 ```bash
+python evaluate_labeled.py --full
 python fit_eval.py --txs data/transactions_full.csv --contracts data/contracts_full.json
 python early_warning.py --txs data/transactions_full.csv --contracts data/contracts_full.json
 python evasion.py
@@ -108,8 +112,10 @@ python test_evasion.py
 export RPC_URL="https://eth-mainnet.g.alchemy.com/v2/YOUR_KEY"
 # Windows PowerShell:  $env:RPC_URL = "https://eth-mainnet.g.alchemy.com/v2/YOUR_KEY"
 
-python fetch_txs.py 22500001 22501000   # -> transactions.csv
-python build_contracts.py               # -> contracts.json, no_code_delegates.json
+python fetch_txs.py 22500001 22501000   # -> transactions.csv (use --full for data/transactions_full.csv)
+python refetch_failed.py                # retry any failed blocks in data/failed_blocks_full.txt
+python build_contracts.py               # -> contracts.json, no_code_delegates.json (use --full for data/*_full.json)
+python verify_malicious.py              # -> data/verification_report.json, data/known_benign_relayers.json
 python evaluate_labeled.py
 python risk_score.py
 ```

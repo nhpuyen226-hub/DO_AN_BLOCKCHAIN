@@ -4,6 +4,10 @@ __pycache__/
 venv/
 .env
 data/zenodo_artifact/
+paper/
+docs/
+.antigravity/
+GEMINI.md
 *.bak.*
 .DS_Store
 ~$*
