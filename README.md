@@ -1,60 +1,112 @@
-# Phát hiện delegation độc hại EIP-7702 (tái lập pipeline + risk scoring)
+# Detecting Malicious EIP-7702 Delegations (Pipeline Replication + Risk Scoring)
 
-Đồ án môn Blockchain. Tái lập một phần pipeline của bài báo
+Blockchain course project. It partially replicates the pipeline of the paper
 *Revealing the Dark Side of Smart Accounts: An Empirical Study of EIP-7702 Incurred Risks in Blockchain Ecosystem*
-(Huang et al., USENIX Security 2026) và bổ sung phần cải tiến: chấm điểm rủi ro 0–100 có giải thích cho từng delegate contract.
+(Huang et al., USENIX Security 2026) and adds an improvement: an explainable 0–100 risk score for each delegate contract.
 
 ## Pipeline
 
-| Bước | Tệp | Việc làm |
+| Step | File | What it does |
 |---|---|---|
-| 1 | `fetch_txs.py` | Quét block qua JSON-RPC, thu giao dịch Attach / Create / Invoke, khôi phục địa chỉ EOA ký authorization từ chữ ký → `transactions.csv` |
-| 2 | `build_contracts.py` | Tải bytecode, quét selector hook / transfer và opcode CALL, đối chiếu nhãn của paper → `contracts.json`, `no_code_delegates.json` |
-| 3 | `detector.py` | Luật 1–5: EOA-targeted, CA-targeted, Composite |
-| 4 | `evaluate_labeled.py` | Precision / Recall / F1 trên delegate có nhãn → `ket_qua.json` |
-| 5 | `risk_score.py` | **Cải tiến:** điểm rủi ro 0–100 (static + hành vi on-chain + luật detector), mỗi điểm kèm lý do → `risk_scores.json`, `risk_scores.csv`, `eoa_exposure.csv` |
+| 1 | `fetch_txs.py` | Scans blocks over JSON-RPC, collects Attach / Create / Invoke transactions, recovers the authorizing EOA from the signature → `transactions.csv` |
+| 2 | `build_contracts.py` | Downloads bytecode, scans hook / transfer selectors and CALL opcodes, matches the paper’s labels → `contracts.json`, `no_code_delegates.json` |
+| 3 | `detector.py` | Rules 1–5: EOA-targeted, CA-targeted, Composite |
+| 4 | `evaluate_labeled.py` | Precision / Recall / F1 on labeled delegates → `ket_qua.json` |
+| 5 | `risk_score.py` | **Improvement:** 0–100 risk score (static + on-chain behaviour + detector rules), with a reason for every point → `risk_scores.json`, `risk_scores.csv`, `eoa_exposure.csv` |
+| 6 | `fit_eval.py` | Fits non-negative weights on the train split and compares 5 scorers (PR-AUC, bootstrap) → `fitted_weights.json` |
+| 7 | `early_warning.py` | Early warning: scores at each attach using only the data available at that point |
+| 8 | `evasion.py` | Evasion tests: hiding static signals, sponsor rotation, rebinding |
 
-## Dữ liệu đi kèm
+## Data
 
-- Chain: Ethereum mainnet, block 22,500,001 – 22,501,000.
-- `transactions.csv`: 774 giao dịch (179 Attach · 157 Create · 438 Invoke).
-- `contracts.json`: 79 contract có bytecode, trong đó 7 là delegate.
-- `no_code_delegates.json`: các địa chỉ đích không có code (gồm địa chỉ 0 = thu hồi).
-- Nhãn lấy từ artifact của paper (zenodo.org/records/17895541): 2 delegate độc hại, 5 lành.
-- `eoa_exposure.csv`: điểm cao nhất mà mỗi EOA từng bị gắn vào.
+**Pilot (root folder):** Ethereum mainnet, blocks 22,500,001 – 22,501,000.
 
-## Kết quả
+- `transactions.csv`: 774 transactions (179 Attach · 157 Create · 438 Invoke).
+- `contracts.json`: 79 contracts with bytecode, 7 of which are delegates (2 malicious, 5 benign).
+- `no_code_delegates.json`: target addresses without code (including the zero address = revocation).
+- `eoa_exposure.csv`: the highest score among the delegates each EOA has attached to.
 
-**Baseline (detector luật):** TP = 2, FP = 5, FN = 0, TN = 0 → Precision 0,286 · Recall 1,0 · F1 0,444.
-Detector báo 175/179 Attach nên quá nhạy: mọi ví hợp lệ đều có `call()` chung chung.
+**Extended (`data/`):** blocks 22,495,006 – 22,565,000 (about 10 days).
 
-**Risk scoring:** ngưỡng MEDIUM ≥ 25 báo 3 delegate (TP = 2, FP = 1) → Precision 0,667, Recall giữ 1,0; AUC = 0,80.
-Ba mức: HIGH ≥ 50 · MEDIUM ≥ 25 · LOW < 25. Hiện chưa có delegate nào đạt HIGH.
+- `transactions_full.csv`, `contracts_full.json` (with a train / test `split` field).
+- Labeled delegates: 67 train (17 malicious), 30 test (15 malicious).
 
-**Phân tích tấn công / né tránh:** (1) EOA-targeted qua sponsor: cả 3 authorization tới 2 delegate độc hại đều do bên thứ ba gửi;
-(2) thu hồi / gắn lại delegate (rebinding); thêm ablation giả lập né bytecode.
+Labels come from the paper’s artifact (zenodo.org/records/17895541). Unlabeled delegates are not treated as benign.
 
-## Cách chạy
+## Results
 
-Yêu cầu Python 3.10+.
+### Pilot
+
+- Rule-based detector: Precision 0.286 · Recall 1.0 · F1 0.444.
+- Risk scoring (threshold ≥ 25): Precision 0.667 · Recall 1.0 · AUC 0.80.
+- Tiers: HIGH ≥ 50 · MEDIUM ≥ 25 · LOW < 25.
+
+### Ranking on the test split (threshold 25; the EOA rule is a 0/1 score)
+
+| Scorer | PR-AUC | Precision | Recall |
+|---|---|---|---|
+| EOA rule | 0.538 | 0.563 | 0.600 |
+| Hand | 0.626 | 0.706 | 0.800 |
+| Static only | 0.518 | 0.579 | 0.733 |
+| Behaviour only | 0.726 | 0.545 | 0.800 |
+| Fitted | 0.545 | 0.611 | 0.733 |
+
+The test split is small and the confidence intervals overlap. Fitted is not shown to be better than Hand.
+
+### Early warning (Fitted)
+
+73.3% of malicious delegates are flagged at their first attach; 4 of 15 are never flagged.
+
+### Evasion (Recall)
+
+| Scenario | Static only | Behaviour only | Fitted | Hand |
+|---|---|---|---|---|
+| No evasion | 73.3% | 80% | 73.3% | 80% |
+| 100% static hidden | 0% | 80% | 0% | 46.7% |
+| Sponsor rotation (≤ 3 victims) | 73.3% | 80% | 73.3% | 80% |
+| Rebinding | 73.3% | 80% | 73.3% | 86.7% |
+| Static hidden + rotation | 0% | 80% | 0% | 46.7% |
+
+These are simulations on collected data and have not been validated with real evasive contracts.
+
+## How to run
+
+Requires Python 3.10+.
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements.txt scipy numpy
 ```
 
-**Chạy lại phần đánh giá và risk scoring từ dữ liệu có sẵn (không cần RPC):**
+**Evaluate on the pilot data (no RPC needed):**
 
 ```bash
 python evaluate_labeled.py   # baseline: Precision / Recall / F1 -> ket_qua.json
 python risk_score.py         # risk scoring -> risk_scores.json, risk_scores.csv, eoa_exposure.csv
 ```
 
-**Thu thập lại dữ liệu từ đầu (cần RPC của Ethereum mainnet, ví dụ Alchemy / Infura):**
+**Experiments on the extended data (run `fit_eval.py` first):**
+
+```bash
+python fit_eval.py --txs data/transactions_full.csv --contracts data/contracts_full.json
+python early_warning.py --txs data/transactions_full.csv --contracts data/contracts_full.json
+python evasion.py
+```
+
+**Tests:**
+
+```bash
+python test_risk_features.py
+python test_fit_eval.py
+python test_early_warning.py
+python test_evasion.py
+```
+
+**Collect the pilot data from scratch (needs an Ethereum mainnet RPC, e.g. Alchemy / Infura):**
 
 ```bash
 # Linux / macOS
-export RPC_URL="https://eth-mainnet.g.alchemy.com/v2/KEY_CUA_BAN"
-# Windows PowerShell:  $env:RPC_URL = "https://eth-mainnet.g.alchemy.com/v2/KEY_CUA_BAN"
+export RPC_URL="https://eth-mainnet.g.alchemy.com/v2/YOUR_KEY"
+# Windows PowerShell:  $env:RPC_URL = "https://eth-mainnet.g.alchemy.com/v2/YOUR_KEY"
 
 python fetch_txs.py 22500001 22501000   # -> transactions.csv
 python build_contracts.py               # -> contracts.json, no_code_delegates.json
